@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    color: #171B1A;
+    background-color: #F5F3EE;
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  /* Offset anchor scrolling for sticky header */
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+@layer components {
+  .luxury-container {
+    @apply mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-12;
+  }
+
+  .section-eyebrow {
+    @apply inline-flex items-center gap-3 text-xs font-medium uppercase tracking-[0.22em] text-gold-dark;
+  }
+
+  .section-eyebrow::before {
+    content: '';
+    @apply inline-block h-px w-8 bg-gold;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2.5 bg-charcoal px-7 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-white transition-all duration-300 ease-luxury hover:bg-gold hover:text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2.5 bg-gold px-7 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-charcoal transition-all duration-300 ease-luxury hover:bg-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal;
+  }
+
+  .btn-outline-light {
+    @apply inline-flex items-center justify-center gap-2.5 border border-white/40 bg-white/5 px-7 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-white backdrop-blur-sm transition-all duration-300 ease-luxury hover:border-gold hover:bg-gold/15 hover:text-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold;
+  }
+
+  .btn-outline-dark {
+    @apply inline-flex items-center justify-center gap-2.5 border border-charcoal/25 px-7 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-charcoal transition-all duration-300 ease-luxury hover:border-charcoal hover:bg-charcoal hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold;
+  }
+
+  .placeholder-badge {
+    @apply inline-flex items-center gap-1.5 rounded-sm bg-charcoal/75 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-ivory/90 backdrop-blur-md border border-white/10;
+  }
+}
+
+/* Subtle fade-in reveal animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal-section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .reveal-section {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
