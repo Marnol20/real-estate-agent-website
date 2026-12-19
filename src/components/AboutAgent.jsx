@@ -16,12 +16,12 @@ export default function AboutAgent() {
                 className="pointer-events-none absolute -bottom-4 -right-4 hidden h-full w-full border border-gold/40 sm:block"
               />
 
-              <div className="relative aspect-[4/5] w-full overflow-hidden bg-charcoal shadow-xl shadow-charcoal/10">
+              <div className="relative aspect-[5/4] w-full overflow-hidden bg-charcoal shadow-xl shadow-charcoal/10">
                 {AGENT_INFO.profileImage ? (
                   <img
                     src={AGENT_INFO.profileImage}
                     alt={AGENT_INFO.profileImageAlt}
-                    className="h-full w-full object-cover object-top"
+                    className="h-full w-full object-cover object-center"
                   />
                 ) : (
                   /* Editorial Portrait Placeholder — does not fabricate a photo */
