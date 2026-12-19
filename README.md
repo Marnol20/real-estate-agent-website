@@ -1,4 +1,4 @@
-# Jaydel Gabuya — Real Estate Property Consultant Portfolio
+Real Estate Property Consultant Portfolio
 
 A responsive, modern luxury real estate agent portfolio built with **React**, **Tailwind CSS**, **Vite**, and **Lucide Icons**, featuring **Kalea Heights by DMCI Homes** in Cebu City, Philippines.
 
